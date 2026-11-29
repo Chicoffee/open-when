@@ -21,6 +21,6 @@ export interface NewLetter {
 export type ReportReason =
     | 'inappropriate'
     | 'spam'
-    | 'self-harm'
-    | 'personal-info'
+    | 'self_harm'
+    | 'personal_info'
     | 'other'
