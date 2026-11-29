@@ -1,6 +1,8 @@
 import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout'
 import Hero from './pages/Hero'
+import Browse from './pages/Browse'
+import Write from './pages/Write'
 
 const Soon = ({ name }: { name: string}) => (
   <div className='p-10 text-center'>{name} (coming next)</div>
@@ -11,8 +13,8 @@ export default function App(){
     <Routes>
       <Route element={<Layout/>}>
         <Route index element={<Hero/>} />
-        <Route path='browse' element={<Soon name='Browse'/>} />
-        <Route path='write' element={<Soon name='Write'/>} />
+        <Route path='browse' element={<Browse/>} />
+        <Route path='write' element={<Write/>} />
         <Route path='letter/:id' element={<Soon name='Letter'/>} />
         <Route path='about' element={<Soon name='About'/>} />
         <Route path='support' element={<Soon name='Support'/>} />

@@ -1,7 +1,7 @@
 import { Link, NavLink, Outlet } from 'react-router-dom'
 
-const navClass = ({ isActive }: {isActive: boolean}) =>
-    `text-base underline-offset-4 hover:text-black/50 sm:text-lg ${isActive ? 'underline' : ''}`
+const navClass = () =>
+    `font-body hover:text-black/50 sm:text-lg`
 
 export default function Layout() {
     return(
