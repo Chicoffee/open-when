@@ -1,0 +1,23 @@
+import { Routes, Route } from 'react-router-dom'
+import Layout from './components/Layout'
+import Hero from './pages/Hero'
+
+const Soon = ({ name }: { name: string}) => (
+  <div className='p-10 text-center'>{name} (coming next)</div>
+)
+
+export default function App(){
+  return(
+    <Routes>
+      <Route element={<Layout/>}>
+        <Route index element={<Hero/>} />
+        <Route path='browse' element={<Soon name='Browse'/>} />
+        <Route path='write' element={<Soon name='Write'/>} />
+        <Route path='letter/:id' element={<Soon name='Letter'/>} />
+        <Route path='about' element={<Soon name='About'/>} />
+        <Route path='support' element={<Soon name='Support'/>} />
+        <Route path='*' element={<Soon name='Page not found'/>} />
+      </Route>
+    </Routes>
+  )
+}

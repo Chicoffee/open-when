@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+    --font-heading: "Iosevka Charon", ui-monospace, monospace;
+    --font-body: "Istok Web", system-ui, sans-serif;
+    --font-handwritten: "Indie Flower", cursive;
+}
+
+body {
+    font-family: var(--font-body);
+}
