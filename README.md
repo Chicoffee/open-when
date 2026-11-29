@@ -93,28 +93,4 @@ open-when/
     └── main.tsx          # app entry
 ```
 
-## Database and safety
-
-- **Row Level Security** is on for every table. Visitors can read published letters, post letters, and file reports, but they cannot edit or delete anything.
-- **Reactions** go through a database function, so letters can't be changed directly.
-- **Moderation:** a letter with three or more open reports is hidden automatically until it's reviewed in the Supabase dashboard.
-- **Reports** include a "self-harm or crisis" option so those letters can be reviewed first.
-
-## Roadmap
-
-- [x] Database schema and security rules
-- [x] Data layer (fetch, create, react, report)
-- [x] Layout, navbar, and footer
-- [x] Hero page
-- [ ] Browse page with search and infinite scroll
-- [ ] Write page with preview
-- [ ] Letter page with "I needed this" and Report
-- [ ] About and Support pages
-- [ ] Rate limiting for posting
-- [ ] Deploy to Vercel
-
-## Author
-
-Made by [your name](https://github.com/your-username).
-
 If Open When helped you, share it with someone who might need it, or leave a letter of your own.
