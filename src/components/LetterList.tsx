@@ -1,10 +1,12 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useLetters } from '../hooks/useLetters'
+import { getSeen } from '../lib/letters'
 import LetterCard from './LetterCard'
 
 export default function LetterList({ search }: { search: string }) {
   const { letters, loading, hasMore, error, loadMore } = useLetters(search)
+  const seen = useMemo(() => new Set(getSeen()), [])
   const sentinel = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -24,7 +26,7 @@ export default function LetterList({ search }: { search: string }) {
     <>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         {letters.map((letter) => (
-          <LetterCard key={letter.id} letter={letter} />
+          <LetterCard key={letter.id} letter={letter} seen={seen.has(letter.id)} />
         ))}
       </div>
 

@@ -3,14 +3,13 @@ import type { Letter, LetterPreview, NewLetter, ReportReason } from '../types'
 
 export const PAGE_SIZE = 20
 
-// Stop % and _ in the search box from acting as wildcards
 const escapeLike = (s: string) => s.replace(/[\\%_]/g, (c) => `\\${c}`)
 
 const SEEN_KEY = 'open-when:seen'
-const SESSION_KEY = 'open-when:browse'
+const SEED_KEY = 'open-when:browse-seed'
 const MAX_SEEN = 300
 
-function getSeen(): string[] {
+export function getSeen(): string[] {
   try {
     return JSON.parse(localStorage.getItem(SEEN_KEY) ?? '[]')
   } catch {
@@ -28,28 +27,27 @@ export function markSeen(id: string) {
   }
 }
 
-function getBrowseSession(): { seed: string; seen: string[] } {
+function getBrowseSeed(): string {
   try {
-    const saved = sessionStorage.getItem(SESSION_KEY)
-    if (saved) return JSON.parse(saved)
+    const saved = sessionStorage.getItem(SEED_KEY)
+    if (saved) return saved
   } catch {
     // fall through and make a new one
   }
-  const session = { seed: crypto.randomUUID(), seen: getSeen() }
+  const seed = crypto.randomUUID()
   try {
-    sessionStorage.setItem(SESSION_KEY, JSON.stringify(session))
+    sessionStorage.setItem(SEED_KEY, seed)
   } catch {
     // storage unavailable
   }
-  return session
+  return seed
 }
 
 export async function fetchLetters(page: number, search = ''): Promise<LetterPreview[]> {
-  const { seed, seen } = getBrowseSession()
   const { data, error } = await supabase.rpc('browse_letters', {
-    p_seed: seed,
+    p_seed: getBrowseSeed(),
     p_search: escapeLike(search.trim()),
-    p_seen: seen,
+    p_seen: getSeen(),
     p_limit: PAGE_SIZE,
     p_offset: page * PAGE_SIZE,
   })
@@ -101,10 +99,11 @@ export async function markNeeded(id: string): Promise<void> {
   try {
     localStorage.setItem(NEEDED_KEY, JSON.stringify([...readNeeded(), id]))
   } catch {
-    // storage unavailable
+    // storage unavailable, the count still went up
   }
 }
 
+// Report button
 export async function reportLetter(
   letterId: string,
   reason: ReportReason,

@@ -6,7 +6,7 @@ Open When is a small website where people leave anonymous letters for strangers 
 
 The idea is simple: a few kind words, written by someone you'll never meet, can arrive at exactly the right time.
 
-> **Live site:** _coming soon_
+**Live site:** https://read-openwhen.vercel.app/
 
 ---
 
