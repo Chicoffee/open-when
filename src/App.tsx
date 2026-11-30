@@ -4,10 +4,9 @@ import Hero from './pages/Hero'
 import Browse from './pages/Browse'
 import Write from './pages/Write'
 import LetterPage from './pages/LetterPage'
-
-const Soon = ({ name }: { name: string}) => (
-  <div className='p-10 text-center'>{name} (coming next)</div>
-)
+import About from './pages/About'
+import Support from './pages/Support'
+import NotFound from './pages/NotFound'
 
 export default function App(){
   return(
@@ -17,9 +16,9 @@ export default function App(){
         <Route path='browse' element={<Browse/>} />
         <Route path='write' element={<Write/>} />
         <Route path="letter/:id" element={<LetterPage />} />
-        <Route path='about' element={<Soon name='About'/>} />
-        <Route path='support' element={<Soon name='Support'/>} />
-        <Route path='*' element={<Soon name='Page not found'/>} />
+        <Route path='about' element={<About/>} />
+        <Route path='support' element={<Support/>} />
+        <Route path='*' element={<NotFound/>} />
       </Route>
     </Routes>
   )

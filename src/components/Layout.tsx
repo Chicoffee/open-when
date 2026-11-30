@@ -6,7 +6,7 @@ const navClass = () =>
 export default function Layout() {
     return(
         <div className='flex min-h-screen flex-col bg-white text-black'>
-            <header className='border-b border-black'>
+            <header className='sticky top-0 z-40 bg-white border-b border-black'>
                 <div className='mx-auto flex h-20 max-w-5xl items-center justify-between px-6'>
                     <Link to="/" className='font-heading text-2xl font-bold'>
                         Open When
