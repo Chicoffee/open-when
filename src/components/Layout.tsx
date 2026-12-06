@@ -27,7 +27,6 @@ export default function Layout() {
             <footer className='border-t border-black px-6 py-5 text-center'>
                 <div className='flex justify-center gap-6 text-lg'>
                     <a href='https://www.tiktok.com/@read.openwhen' target='_blank' rel='noreferrer' className='hover:text-black/50'>Tiktok</a>
-                    <a href='#' target='_blank' rel='noreferrer' className='hover:text-black/50'>Thread</a>
                 </div>
 
                 <p className='mt-1 text-sm text-neutral-600'>&copy;OpenWhen. All Rights Reserved.</p>
